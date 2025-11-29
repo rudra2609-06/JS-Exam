@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title></title>
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+	<header class="py-3 border-b-4 border-[#f0f5ff]">
+		<div class="max-w-[1240px] mx-auto">
+			<div class="flex items-center space-x-5">
+				<div class="logo flex items-center">
+					<a href="./index.html" class="inline-block">
+						<img src="./img/logo.svg" alt="flipkart_logo">
+					</a>
+				</div>
+				<div class="search-bar flex-1">
+					<input type="text"
+					    id="searchProduct"
+						class="rounded-md focus:outline-none py-1.5 px-3 w-full max-w-[500px] bg-[#f0f5ff]"
+						placeholder="Search Products..." />
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<main class="py-10">
+		<section class="add-Product-Form">
+			<div class="max-w-[1240px] mx-auto">
+				<div class="md:ps-10">
+					<h2 class="font-medium text-xl">Add Product Form</h2>
+					<form id="addProductForm">
+						<div id="addProductForm"
+							class="border mt-3 p-5 rounded-lg max-w-lg w-full bg-white shadow-sm flex flex-col space-y-5">
+
+							<div class="flex flex-col space-y-1">
+								<label for="productName" class="font-medium">Product Name</label>
+								<input id="productName" type="text" name="pName" placeholder="Enter product name"
+									class="border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 px-3 py-2 w-full" />
+							</div>
+
+							<div class="flex flex-col space-y-1">
+								<label for="productCategory" class="font-medium">Category</label>
+								<select id="productCategory" name="pCategory"
+									class="border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 px-3 py-2 w-full cursor-pointer">
+									<option disabled selected>-- Select Category --</option>
+									<option value="Electronics">Electronics</option>
+									<option value="Beauty">Beauty</option>
+									<option value="Baby Care">Baby Care</option>
+								</select>
+							</div>
+
+							<div class="flex flex-col space-y-1">
+								<label for="productPrice" class="font-medium">Price</label>
+								<input id="productPrice" type="number" name="pPrice" placeholder="Enter price"
+									class="border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 px-3 py-2 w-full" />
+							</div>
+
+							<div class="flex flex-col space-y-1">
+								<label for="productUrl" class="font-medium">Image URL</label>
+								<input id="productUrl" type="text" name="pUrl" placeholder="Enter image link"
+									class="border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 px-3 py-2 w-full" />
+							</div>
+
+							<button class="bg-blue-600 py-3 rounded-md text-white font-medium cursor-pointer
+   							hover:bg-blue-700 active:scale-[0.98] transition-all duration-200">
+								Submit
+							</button>
+
+						</div>
+				</div>
+		</section>
+		<section class="displayProducts">
+			<div class="mx-auto max-w-[1240px]">
+				<div id="displayProducts" class="mt-6 max-w-4xl w-full bg-white p-5 rounded-lg shadow-sm">
+					<table id="displayProductsTable" class="hidden w-full border-collapse rounded-lg overflow-hidden">
+						<thead class="bg-gray-100 border-b">
+							<tr>
+								<th class="text-left px-4 py-3 font-medium">Name</th>
+								<th class="text-left px-4 py-3 font-medium">Category</th>
+								<th class="text-left px-4 py-3 font-medium">Price</th>
+								<th class="text-left px-4 py-3 font-medium">Image</th>
+								<th class="text-left px-4 py-3 font-medium">Actions</th>
+							</tr>
+						</thead>
+						<tbody></tbody>
+					</table>
+
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script src="./JS/script.js" type="text/javascript"></script>
+</body>
+
+</html>
