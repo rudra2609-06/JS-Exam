@@ -71,9 +71,10 @@ document.addEventListener("DOMContentLoaded", () => {
     tableBody.innerHTML = "";
     console.log("runned");
     displayProductsTable.classList.remove("hidden");
-    products.forEach((product) => {
+    if (products.length > 0) {
+		products.forEach((product) => {
       const row = document.createElement("tr");
-      row.innerHTML = `
+		row.innerHTML = `
 			<td class="px-4 py-3">${product.pName}</td>
           <td class="px-4 py-3">${product.pCategory}</td>
           <td class="px-4 py-3">${product.pPrice}</td>
@@ -87,6 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
 		`;
       tableBody.appendChild(row);
     });
+	}else{
+		const div = document.createElement('div');
+		div.innerHTML = `<div class = "w-full">
+		<h3 class = "text-xl text-red-500 pt-3">No Products Added Yet</h3>
+		</div>`;
+		tableBody.appendChild(div);
+	}
   }
 
   displayProductsTable.addEventListener("click", (e) => {
